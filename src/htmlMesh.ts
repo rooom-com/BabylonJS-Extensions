@@ -3,10 +3,9 @@ import { CreatePlaneVertexData } from '@babylonjs/core/Meshes/Builders/planeBuil
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Matrix } from '@babylonjs/core/Maths/math';
 import { PointerEventsCaptureBehavior } from "./pointerEventsCaptureBehavior";
-import type { Scene } from '@babylonjs/core/scene';
+import { type Scene } from '@babylonjs/core/scene';
 import { Logger } from '@babylonjs/core/Misc/logger';
-import type { FitStrategyType } from "./fitStrategy";
-import { FitStrategy } from "./fitStrategy";
+import { type FitStrategyType, FitStrategy } from "./fitStrategy";
 
 /**
  * This class represents HTML content that we want to render as though it is part of the scene.  The HTML content is actually
@@ -72,7 +71,7 @@ export class HtmlMesh extends Mesh {
     private _fitStrategy: FitStrategyType = FitStrategy.NONE;
 
     /**
-     * Contruct an instance of HtmlMesh
+     * Construct an instance of HtmlMesh
      * @param scene
      * @param id The id of the mesh.  Will be used as the id of the HTML element as well.
      * @param options object with optional parameters
@@ -164,7 +163,7 @@ export class HtmlMesh extends Mesh {
 
     /**
      * Sets the content of the element to the specified content adjusting the mesh scale to match and making it visible.
-     * If the the specified content is undefined, then it will make the mesh invisible.  In either case it will clear the
+     * If the specified content is undefined, then it will make the mesh invisible.  In either case it will clear the
      * element content first.
      * @param element The element to render as a mesh
      * @param width The width of the mesh in Babylon units
@@ -186,8 +185,7 @@ export class HtmlMesh extends Mesh {
         this._height = height;
         this._requiresUpdate = true;
 
-        // Invert the scaling so that the content matched with the mesh
-        this.scaling.set(1, 1, -1);
+        this.scaling.setAll(1);
 
         if (element) {
             this._element.appendChild(this._fitStrategy.wrapElement(element));
@@ -270,8 +268,8 @@ export class HtmlMesh extends Mesh {
         // If we have setContent before, the content scale is baked into the mesh.  If we don't reset the vertices to
         // the original size, then we will multiply the scale when we bake the scale below.  By applying the inverse, we back out
         // the scaling that has been done so we are starting from the same point.
-        // First reset the scale to 1, but invert it so that the content matches with the mesh
-        this.scaling.set(1, 1, -1);
+        // First reset the scale to 1
+        this.scaling.setAll(1);
         // Then back out the original vertices changes to match the content scale
         if (this._inverseScaleMatrix) {
             this.bakeTransformIntoVertices(this._inverseScaleMatrix);
